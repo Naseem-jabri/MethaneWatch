@@ -1,8 +1,8 @@
 from datetime import datetime, timedelta
 
-from airflow import DAG
 from airflow.operators.bash import BashOperator
 
+from airflow import DAG
 
 default_args = {
     "owner": "methanewatch",
@@ -20,7 +20,6 @@ with DAG(
     catchup=False,
     tags=["methane", "bigquery", "ingestion"],
 ) as dag:
-
     ingest_methane_data = BashOperator(
         task_id="run_incremental_ingestion",
         bash_command="python /opt/airflow/scripts/carbon_mapper_ingestion.py",

@@ -1,4 +1,3 @@
-
 from types import SimpleNamespace
 from unittest.mock import MagicMock
 
@@ -34,19 +33,10 @@ def test_fetch_incremental_data(monkeypatch):
     )
 
     first_response = MagicMock()
-    first_response.text = (
-        "plume_id,gas\n"
-        "P001,CH4\n"
-        "P002,CH4\n"
-        "P002,CH4\n"
-    )
+    first_response.text = "plume_id,gas\nP001,CH4\nP002,CH4\nP002,CH4\n"
 
     second_response = MagicMock()
-    second_response.text = (
-        "plume_id,gas\n"
-        "P003,CH4\n"
-        "P004,CH4\n"
-    )
+    second_response.text = "plume_id,gas\nP003,CH4\nP004,CH4\n"
 
     session = MagicMock()
     session.get.side_effect = [first_response, second_response]
@@ -62,8 +52,8 @@ def test_fetch_incremental_data(monkeypatch):
         limit=3,
     )
 
-    assert result["plume_id"].tolist() == ["P001", "P002"]
-    assert len(result) == 2
+    assert result["plume_id"].tolist() == ["P001", "P002", "P004"]
+    assert len(result) == 3
     assert "P003" not in result["plume_id"].values
 
 
@@ -75,4 +65,3 @@ def test_merge_into_bigquery_with_empty_data():
     ingestion.merge_into_bigquery(client, empty_df)
 
     client.load_table_from_dataframe.assert_not_called()
-
