@@ -1,0 +1,27 @@
+# Credentials and secrets
+secrets/
+.env
+*.json
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Airflow
+airflow/logs/
+logs/
+
+# dbt generated files
+target/
+dbt_packages/
+dbt_logs/
+
+# Temporary files
+*.log
+*.db
+.DS_Store
+Thumbs.db
