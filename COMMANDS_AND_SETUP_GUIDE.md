@@ -1,15 +1,11 @@
-# MethaneWatch --- Commands & Setup Guide
+# MethaneWatch 
+# Commands & Setup Guide
 
 This document records the commands and setup workflow used while
 building and operating MethaneWatch on Windows with Docker Desktop,
 Google BigQuery, dbt Cloud, and Apache Airflow.
 
-> **Accuracy note:** Commands explicitly recovered from the project work
-> are marked **Used**. Where the original interaction was performed
-> through a web console (Google Cloud Console, BigQuery UI, or dbt
-> Cloud), the steps are documented as UI workflows rather than inventing
-> terminal commands. Replace placeholders with your own local values.
-> Never commit credentials, `.env`, or service-account JSON files.
+
 
 ## 1. Project Environment
 
