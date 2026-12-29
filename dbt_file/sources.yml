@@ -1,0 +1,9 @@
+
+version: 2
+
+sources:
+  - name: carbon_mapper
+    database: methane-monitoring-518319
+    schema: methane_monitoring
+    tables:
+      - name: bronze_carbon_mapper_api
