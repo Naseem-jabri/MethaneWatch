@@ -54,10 +54,7 @@ before running the commands below:
 cd /d "C:\Users\ِ A\Desktop\MethaneWatch"
 ```
 
-**What it does:** Changes the current working directory to the
-MethaneWatch project folder. Docker Compose commands should be run from
-the directory containing `docker-compose.yml`, unless a Compose file
-path is supplied explicitly.
+
 
 ## 2. Initial Docker Setup
 
@@ -74,25 +71,9 @@ docker compose version
 version. - `docker compose version` prints the installed Docker Compose
 version.
 
-### 2.2 Correct Windows file extensions
 
-During the initial setup, Windows had saved several configuration files
-with an extra `.txt` extension. These files were renamed:
 
-**Used:**
-
-``` cmd
-ren .gitignore.txt .gitignore
-ren docker-compose.yml.txt docker-compose.yml
-ren Dockerfile.txt Dockerfile
-ren requirements.txt.txt requirements.txt
-```
-
-**What it does:** Renames the files so Docker and Git can recognize
-their expected filenames. The `ren` command does not change file
-contents.
-
-### 2.3 Build the ingestion image
+### 2.2 Build the ingestion image
 
 **Used:**
 
@@ -100,14 +81,13 @@ contents.
 docker compose build
 ```
 
-**What it does:** Builds the image defined by the Compose configuration.
+**What it does:**creates the image that the Compose configuration specifies
 The initial ingestion Dockerfile used `python:3.11-slim` and installed
-the Python dependencies from `requirements.txt`.
-
+the Python dependencies from `requirements.txt`
 The project also used an Airflow-specific Dockerfile at
-`airflow/Dockerfile` for the Airflow service.
+`airflow/Dockerfile` for the Airflow service
 
-### 2.4 Start services
+### 2.3 Start services
 
 **Used during project operation:**
 
@@ -116,9 +96,9 @@ docker compose up -d
 ```
 
 **What it does:** Creates and starts the services defined in
-`docker-compose.yml` in detached/background mode.
+`docker-compose.yml` in detached/background mode
 
-To rebuild images before starting:
+To rebuild images before starting :
 
 ``` cmd
 docker compose up -d --build
@@ -133,17 +113,16 @@ To start only the Airflow service:
 docker compose up -d airflow
 ```
 
-To check service status:
+To check service status :
 
 ``` cmd
 docker compose ps
 ```
 
-**Expected Airflow mapping:** `0.0.0.0:8081->8080/tcp`.
+**Expected Airflow mapping :** `0.0.0.0:8081->8080/tcp`.
 
 ## 3. Daily Docker Operations
 
-Run these commands from the project root.
 
 ### 3.1 Check running containers
 
@@ -152,7 +131,7 @@ docker compose ps
 ```
 
 Shows the Compose services, container names, status, and published
-ports.
+ports
 
 ### 3.2 View Airflow logs
 
@@ -160,39 +139,24 @@ ports.
 docker compose logs airflow
 ```
 
-Displays the service logs.
+Displays the service logs
 
 ``` cmd
 docker compose logs --tail=100 airflow
 ```
 
-Displays only the latest 100 lines.
+Displays only the latest 100 lines
 
 ``` cmd
 docker compose logs -f airflow
 ```
 
-Follows the logs continuously. Press `Ctrl+C` to stop following logs;
-this does not stop the container.
+Follows the logs continuously. Press `Ctrl+C` to stop following logs
+this does not stop the container
 
-### 3.3 Stop the project safely
 
-**Used:**
 
-``` cmd
-docker compose stop
-```
-
-Stops the running Compose containers without removing the containers or
-their stored container data.
-
-To stop only Airflow:
-
-``` cmd
-docker compose stop airflow
-```
-
-### 3.4 Start the stopped project again
+### 3.3 Start the stopped project again
 
 **Used:**
 
@@ -218,14 +182,13 @@ Open the Airflow UI at:
 
 `http://localhost:8081`
 
-### 3.5 Restart a service
+### 3.4 Restart a service
 
 ``` cmd
 docker compose restart airflow
 ```
 
-Restarts the existing Airflow container. This does not rebuild the image
-or apply changed Dockerfile build instructions.
+Restarts the existing Airflow container
 
 If the Dockerfile or image dependencies changed, use:
 
@@ -233,19 +196,6 @@ If the Dockerfile or image dependencies changed, use:
 docker compose up -d --build airflow
 ```
 
-### 3.6 Stop and remove containers
-
-``` cmd
-docker compose down
-```
-
-Stops and removes the Compose containers and network. Named volumes are
-not removed unless `-v` is supplied. This command was not required for
-the normal stop/start workflow documented above.
-
-**Important:** Do not use `docker compose down -v` as a routine shutdown
-command. The `-v` option removes Compose-managed named volumes and can
-delete persisted data.
 
 ## 4. Running Commands Inside the Airflow Container
 
@@ -261,15 +211,8 @@ docker compose exec airflow bash
 Opens a Bash shell inside the Airflow container. Type `exit` to leave
 the shell.
 
-### 4.2 Check Airflow version
 
-``` cmd
-docker compose exec airflow airflow version
-```
-
-Prints the Airflow version installed in the container.
-
-### 4.3 List available DAGs
+### 4.2 List available DAGs
 
 **Used:**
 
@@ -277,11 +220,11 @@ Prints the Airflow version installed in the container.
 docker compose exec airflow airflow dags list
 ```
 
-Lists the DAGs detected by Airflow. The project DAG should appear as:
+Lists the DAGs detected by Airflow. The project DAG :
 
 `methane_carbon_mapper_ingestion`
 
-### 4.4 List DAG runs
+### 4.3 List DAG runs
 
 **Used:**
 
@@ -290,9 +233,9 @@ docker compose exec airflow airflow dags list-runs -d methane_carbon_mapper_inge
 ```
 
 Lists the historical runs and their states, such as `success`, `failed`,
-`queued`, or `running`.
 
-### 4.5 Check the scheduler heartbeat
+
+### 4.4 Check the scheduler heartbeat
 
 **Used:**
 
@@ -301,15 +244,11 @@ docker compose exec airflow airflow jobs check --job-type SchedulerJob
 ```
 
 Checks whether Airflow has a live scheduler job. A healthy result
-reported during troubleshooting was:
+reported during troubleshooting was
 
 `Found one alive job.`
 
-If the result is `No alive jobs found`, inspect the service logs and
-scheduler process before starting another scheduler. Do not repeatedly
-launch scheduler processes without checking the existing process list.
-
-### 4.6 Inspect running processes
+### 4.5 Inspect running processes
 
 **Used:**
 
@@ -317,28 +256,28 @@ launch scheduler processes without checking the existing process list.
 docker compose top airflow
 ```
 
-Displays the processes running inside the Airflow service container.
+Displays the processes running inside the Airflow service container
 
-### 4.7 Inspect task logs
+### 4.6 Inspect task logs
 
-Example command used to inspect a task attempt:
+Example command used to inspect a task attempt
 
 ``` cmd
 docker compose exec airflow bash -c "find /opt/airflow/logs -type f -name '*.log'"
 ```
 
 **What it does:** Lists Airflow log files, including DAG task-attempt
-logs and scheduler logs.
+logs and scheduler logs
 
 To read a specific task log, use the exact path printed by the `find`
-command:
+command
 
 ``` cmd
 docker compose exec airflow bash -c "cat '/opt/airflow/logs/dag_id=methane_carbon_mapper_ingestion/run_id=YOUR_RUN_ID/task_id=run_incremental_ingestion/attempt=1.log'"
 ```
 
 Replace `YOUR_RUN_ID` with the actual run ID. Do not copy an example run
-ID from this guide as a permanent value.
+ID from this guide as a permanent value
 
 ## 5. Airflow DAG Scheduling
 
@@ -365,24 +304,24 @@ schedule="0 6 * * *"
 means that Airflow schedules the DAG daily at 06:00 UTC (09:00 in Saudi
 Arabia).
 
-The task command in the DAG is:
+The task command in the DAG is
 
 ``` python
 bash_command="python /opt/airflow/scripts/carbon_mapper_ingestion.py",
 ```
 
 The command runs the Python ingestion script from inside the Airflow
-container.
+container
 
 ### Trigger a run
 
-The DAG was triggered manually from the Airflow web interface:
+The DAG was triggered manually from the Airflow web interface :
 
-1.  Open `http://localhost:8081`.
-2.  Find `methane_carbon_mapper_ingestion`.
-3.  Ensure the DAG is unpaused.
-4.  Select **Trigger DAG**.
-5.  Open the run and inspect the task state and logs.
+1.  Open `http://localhost:8081`
+2.  Find `methane_carbon_mapper_ingestion`
+3.  Ensure the DAG is unpaused
+4.  Select **Trigger DAG**
+5.  Open the run and inspect the task state and logs
 
 The DAG is also configured for its daily schedule. Airflow must be
 running for scheduled runs to be created and executed.
@@ -402,52 +341,52 @@ The project used the following BigQuery resources:
   dbt development dataset     `dbt_dev`
 
 The BigQuery setup was performed through Google Cloud Console / BigQuery
-rather than through a single local terminal command.
+rather than through a single local terminal command
 
-The setup workflow was:
+The setup workflow was
 
 1.  Open Google Cloud Console: https://console.cloud.google.com/
-2.  Select project `methane-monitoring-518319`.
+2.  Select project `methane-monitoring-518319`
 3.  Open BigQuery: https://console.cloud.google.com/bigquery
-4.  Create or select the `methane_monitoring` dataset.
+4.  Create or select the `methane_monitoring` dataset
 5.  Create a Google Cloud Service Account with the permissions required
-    to write to the target BigQuery dataset and run the required jobs.
-6.  Create/download a JSON key for local development.
-7.  Store the key locally under the project's `secrets` directory.
-8.  Keep the key out of Git version control.
+    to write to the target BigQuery dataset and run the required jobs
+6.  Create/download a JSON key for local development
+7.  Store the key locally under the project's `secrets` directory
+8.  Keep the key out of Git version control
 
 ### 6.2 Credentials used by the container
 
-The Airflow and ingestion configuration used the environment variable:
+The Airflow and ingestion configuration used the environment variable
 
 ``` text
 GOOGLE_APPLICATION_CREDENTIALS=/run/secrets/gcp-key.json
 ```
 
-This is the path **inside the container**, not the Windows host path.
+This is the path **inside the container**, not the Windows host path
 
 The Docker configuration mounted the local service-account key into the
 container at `/run/secrets/gcp-key.json`. The exact host-side mount
-source is defined in `docker-compose.yml`.
+source is defined in `docker-compose.yml`
 
-Never paste or commit the service-account JSON contents.
+Never paste or commit the service-account JSON contents
 
 ### 6.3 BigQuery tables
 
-The main ingestion target was:
+The main ingestion target was
 
 ``` text
 methane-monitoring-518319.methane_monitoring.bronze_carbon_mapper_api
 ```
 
-The ingestion script also defined the staging table:
+The ingestion script also defined the staging table
 
 ``` text
 methane-monitoring-518319.methane_monitoring.bronze_carbon_mapper_api_staging
 ```
 
-The Python script handled the API extraction and BigQuery load. Its
-configuration included:
+The Python script handled the API extraction and BigQuery load
+Its configuration included:
 
 -   Carbon Mapper endpoint:
     `https://api.carbonmapper.org/api/v1/catalog/plume-csv`
@@ -459,7 +398,7 @@ configuration included:
 
 ### 6.4 Validate the BigQuery Bronze table
 
-The following SQL was used to validate the final ingestion result:
+The following SQL was used to validate the final ingestion result :
 
 ``` sql
 SELECT
@@ -469,7 +408,7 @@ SELECT
 FROM `methane-monitoring-518319.methane_monitoring.bronze_carbon_mapper_api`;
 ```
 
-A verified snapshot returned:
+A verified snapshot returned :
 
   Metric                                                   Result
   ---------------------------- ----------------------------------
@@ -479,7 +418,7 @@ A verified snapshot returned:
   Latest published timestamp     2026-12-27 19:19:27.468129+00:00
 
 These are historical validation results from the project run, not fixed
-values. Later ingestion runs may increase the row count.
+values. Later ingestion runs may increase the row count
 
 ## 7. Python Ingestion Commands
 
@@ -488,7 +427,7 @@ The ingestion script is:
 `scripts/carbon_mapper_ingestion.py`
 
 The Docker image installs the dependencies declared in
-`requirements.txt`. The recorded requirements included:
+`requirements.txt`. The recorded requirements included
 
 -   `pandas`
 -   `requests`
@@ -501,7 +440,7 @@ The Docker image installs the dependencies declared in
 docker compose build
 ```
 
-Builds the image using the Docker configuration.
+Builds the image using the Docker configuration
 
 ### 7.2 Run the ingestion service
 
@@ -521,10 +460,6 @@ docker compose logs -f ingestion
 To run the script through the Airflow DAG, trigger the DAG in Airflow.
 The DAG executes the script from the Airflow container.
 
-**Note:** The scheduled Airflow task is the project's automated
-execution path. The ingestion service command above is useful when the
-Compose service is configured for a standalone run; check
-`docker-compose.yml` for its exact command and lifecycle.
 
 ## 8. dbt Cloud Setup
 
@@ -546,13 +481,13 @@ https://cloud.getdbt.com/
 
 The setup workflow was:
 
-1.  Open dbt Cloud and create/open the MethaneWatch project.
-2.  Configure the BigQuery connection and authentication.
-3.  Select the Google Cloud project.
-4.  Configure the development dataset as `dbt_dev`.
-5.  Configure the development environment and credentials.
+1.  Open dbt Cloud and create/open the MethaneWatch project
+2.  Configure the BigQuery connection and authentication
+3.  Select the Google Cloud project
+4.  Configure the development dataset as `dbt_dev`
+5.  Configure the development environment and credentials
 6.  Save the connection and verify that dbt Cloud can connect to
-    BigQuery.
+    BigQuery
 
 ### 8.2 Run dbt models and tests
 
@@ -576,8 +511,7 @@ The project models included:
   `gold_emissions_by_location`        Location-based analysis
   -----------------------------------------------------------------------
 
-The staging model is a dbt model; it should not be described as a
-separately implemented Silver warehouse layer in this project.
+
 
 The dbt tests included: - `not_null` on `plume_id` - `unique` on
 `plume_id` - Validation that the gas is `CH4` - Validation that the IPCC
@@ -591,15 +525,14 @@ The dbt Cloud project was recorded as:
 -   Project ID: `70506183187297`
 -   Development environment: `Development` / `DEV`
 
-Open dbt Cloud from the link above and select the MethaneWatch project.
+Click the aforementioned URL to open dbt Cloud, then choose the MethaneWatch project
 
 ## 9. Airflow SMTP Email Notifications
 
 Airflow email notifications were configured using Gmail SMTP through
-environment variables loaded from `.env`.
+environment variables loaded from `.env`
 
-The configuration keys used were:
-
+The following configuration keys were utilized 
 ``` env
 AIRFLOW__SMTP__SMTP_HOST=smtp.gmail.com
 AIRFLOW__SMTP__SMTP_PORT=587
@@ -620,9 +553,6 @@ The DAG's `default_args` included the recipient and failure behavior:
 "retry_delay": timedelta(minutes=5),
 ```
 
-The password must be a Google App Password, not the regular Gmail
-account password. The actual `.env` file and App Password must never be
-committed.
 
 ### Verify SMTP configuration inside the container
 
@@ -675,7 +605,7 @@ docker compose start airflow
 docker compose ps
 ```
 
-**What each command does:**
+** command :**
 
 1.  `docker compose stop airflow` --- stops Airflow cleanly.
 2.  `docker cp ... ./airflow/airflow.db` --- copies the metadata
@@ -716,72 +646,10 @@ container setup used in this project. Back up the database before
 recreating the container. Do not delete the database or use
 `docker compose down -v` as a troubleshooting shortcut.
 
-## 11. Troubleshooting and Useful Commands
 
-### Check the Airflow container
+## 11. Code Quality and Automated Tests
 
-``` cmd
-docker compose ps
-docker compose logs --tail=100 airflow
-docker compose top airflow
-```
-
-### Check Airflow database configuration
-
-``` cmd
-docker compose exec airflow airflow config get-value database sql_alchemy_conn
-```
-
-Expected project configuration:
-
-``` text
-sqlite:////opt/airflow/airflow.db
-```
-
-### Check executor and parallelism
-
-``` cmd
-docker compose exec airflow airflow config get-value core executor
-docker compose exec airflow airflow config get-value core parallelism
-```
-
-The project logs showed `SequentialExecutor`. With SQLite, Airflow also
-logged that parallelism was limited to one.
-
-### Inspect database files
-
-``` cmd
-docker compose exec airflow bash -c "ls -la /opt/airflow/airflow.db*"
-```
-
-### Check scheduler status
-
-``` cmd
-docker compose exec airflow airflow jobs check --job-type SchedulerJob
-```
-
-If the scheduler is not alive, inspect logs and process state first.
-During troubleshooting a scheduler was launched manually with:
-
-``` cmd
-docker compose exec -d airflow airflow scheduler
-```
-
-This starts a detached scheduler process inside the running container.
-It was used as a troubleshooting action, not as the normal startup
-instruction. The normal project startup was through the Airflow
-service's Compose configuration. Avoid launching multiple scheduler
-processes.
-
-### Check task run history
-
-``` cmd
-docker compose exec airflow airflow dags list-runs -d methane_carbon_mapper_ingestion
-```
-
-## 12. Code Quality and Automated Tests
-
-The project used Ruff and pytest.
+The project used Ruff and pytest
 
 ### Ruff lint
 
@@ -789,9 +657,9 @@ The project used Ruff and pytest.
 python -m ruff check scripts airflow/dags
 ```
 
-Checks Python files for lint issues.
+Checks Python files for lint issues
 
-To automatically apply supported fixes:
+To automatically apply supported fixes
 
 ``` cmd
 python -m ruff check scripts airflow/dags --fix
@@ -803,9 +671,9 @@ python -m ruff check scripts airflow/dags --fix
 python -m ruff format --check scripts airflow/dags
 ```
 
-Checks whether files already match Ruff's formatting rules.
+Checks whether files already match Ruff's formatting rules
 
-To format files:
+To format files
 
 ``` cmd
 python -m ruff format scripts airflow/dags
@@ -817,87 +685,6 @@ python -m ruff format scripts airflow/dags
 python -m pytest
 ```
 
-Runs the Python test suite. The verified CI run completed with 9 tests
-passed.
+Runs the Python test suite the verified CI run completed with 9 tests
+passed
 
-## 13. Git Commands Used for Version Control
-
-The project repository is:
-
-https://github.com/Naseem-jabri/MethaneWatch
-
-The initial Git commit was created with:
-
-``` cmd
-git add .
-git commit -m "Initial commit: MethaneWatch data engineering pipeline"
-```
-
-To inspect the working tree:
-
-``` cmd
-git status
-```
-
-To stage later changes:
-
-``` cmd
-git add .
-```
-
-To commit later changes:
-
-``` cmd
-git commit -m "Update project documentation"
-```
-
-To push the current branch:
-
-``` cmd
-git push
-```
-
-Before staging, verify that `.env`, `secrets/`, service-account JSON
-files, database files, and Airflow logs are excluded by `.gitignore`.
-
-## 14. Important Safety Notes
-
--   Never commit `.env`, Gmail App Passwords, service-account JSON
-    files, or other credentials.
--   Keep the local `secrets` directory out of Git.
--   Do not use `docker compose down -v` as a normal stop command.
--   Back up `/opt/airflow/airflow.db` before recreating the Airflow
-    container in this SQLite-based setup.
--   `docker compose stop` and `docker compose start` are the preferred
-    normal shutdown and startup commands for existing containers.
--   Use `docker compose up -d --build` when the image needs rebuilding.
--   The Airflow UI is available locally at `http://localhost:8081` while
-    the container is running.
--   dbt Cloud is operated through its web interface in this project; do
-    not assume dbt Core is installed locally.
-
-## 15. Official Tool Links
-
-  -------------------------------------------------------------------------------------------
-  Tool                                Link
-  ----------------------------------- -------------------------------------------------------
-  Carbon Mapper                       https://carbonmapper.org/
-
-  Carbon Mapper Plume CSV API         https://api.carbonmapper.org/api/v1/catalog/plume-csv
-
-  Google Cloud Console                https://console.cloud.google.com/
-
-  BigQuery                            https://console.cloud.google.com/bigquery
-
-  dbt Cloud                           https://cloud.getdbt.com/
-
-  Apache Airflow                      https://airflow.apache.org/
-
-  Docker Desktop                      https://www.docker.com/products/docker-desktop/
-
-  GitHub Repository                   https://github.com/Naseem-jabri/MethaneWatch
-  -------------------------------------------------------------------------------------------
-
-------------------------------------------------------------------------
-
-**End of MethaneWatch Commands & Setup Guide**
