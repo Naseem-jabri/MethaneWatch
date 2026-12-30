@@ -62,7 +62,7 @@ and carbon dioxide emissions detected through satellite and aircraft-based measu
 
 The following architecture illustrates the overall design of MethaneWatch
 
-![MethaneWatch Architecture](screenshots/architecture/architecture.png)
+![MethaneWatch Architecture](ScreenShoot/system_arch.jpg)
 
 
 ---------------------------------------------------------------------------------
