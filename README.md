@@ -261,6 +261,8 @@ The dbt tests include
 - Gas validation for CH₄ records.
 - Sector validation for Oil & Gas records (IPCC 1B2).
 
+![MethaneWatch Architecture](dbt_file/ScreenShoot/command_all.png)
+
 ---
 
 ## 9. Dashboard
