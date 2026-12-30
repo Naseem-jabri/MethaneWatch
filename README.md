@@ -87,10 +87,14 @@ The following architecture illustrates the overall design of MethaneWatch
 
 ## 5. Project Structure
 
-The repository is organized into the following main components:
+The repository is organized into the following structure:
 
 ```text
 MethaneWatch/
+│
+├── .github/
+│   └── workflows/
+│       └── ci.yml
 │
 ├── airflow/
 │   ├── dags/
@@ -101,31 +105,33 @@ MethaneWatch/
 │   └── carbon_mapper_ingestion.py
 │
 ├── tests/
+│   ├── test_data_quality.py
+│   └── test_ingestion.py
 │
-├── secrets/
-│   └── service-account.json
+├── dbt_file/
+│   ├── ScreenShoot/
+│   ├── gold_emissions_by_country.sql
+│   ├── gold_emissions_by_location.sql
+│   ├── gold_emissions_over_time.sql
+│   ├── sources.yml
+│   ├── stg_carbon_mapper_oil_gas.sql
+│   └── stg_carbon_mapper_oil_gas.yml
 │
-├── screenshots/
-│   ├── architecture/
-│   ├── poster/
-│   ├── dashboard/
-│   ├── sql/
-│   ├── dbt_code/
-│   ├── airflow/
-│   ├── docker/
-│   └── github_actions/
+├── ScreenShoot/
+│   ├── BigQuery/
+│   ├── airflow.png
+│   ├── system_arch.jpg
+│   └── test.png
 │
-├── .github/
-│   └── workflows/
-│
-├── .gitignore
 ├── Dockerfile
 ├── docker-compose.yml
 ├── requirements.txt
+├── pyproject.toml
+├── dashboard.png
+├── data_eng.ipynb
+├── .gitignore
 └── README.md
 ```
-
-**Note:** Credentials, environment files, and other sensitive configuration files are excluded from version control.
 
 ---
 
