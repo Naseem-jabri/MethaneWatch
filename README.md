@@ -307,7 +307,7 @@ The workflow includes
 - Failure alerts after the configured retry attempts are exhausted
 - Airflow UI monitoring for DAG and task execution status
 
-These features help monitor pipeline reliability and identify execution failures.
+These features help monitor pipeline reliability and identify execution failures
 
 ---
 
@@ -335,7 +335,7 @@ The verified CI run completed with
 - Ruff checks passed
 - Ruff formatting check passed
 - pytest: 9 tests passed
-
+![MethaneWatch test](ScreenShoot/test.png)
 ---
 
 ## 12. Data Validation Results
