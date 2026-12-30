@@ -276,7 +276,7 @@ The dashboard offers a dynamic picture of methane emissions from various analyti
 
 ### Dashboard Preview
 
-![MethaneWatch Dashboard](screenshots/dashboard/dashboard.png)
+![MethaneWatch Dashboard](dashboard.png)
 
 ---
 
