@@ -353,7 +353,7 @@ The BigQuery Bronze table was validated after a successful Airflow ingestion run
 
 These values represent the validation snapshot recorded on December 27, 2026, and may change as new data is ingested
 
----
+----------------------------------------------------
 
 ## 13. What This Project Demonstrates
 
@@ -372,12 +372,7 @@ These values represent the validation snapshot recorded on December 27, 2026, an
 | Monitoring | Configuring retries and email failure notifications |
 | Data Visualization | Building interactive dashboards using Looker Studio |
 
----
+-----------------------------------------------------------------------
 
-## Repository
-
-GitHub: https://github.com/Naseem-jabri/MethaneWatch
-
----
 
 **MethaneWatch — Turning methane observations into actionable data insights.**
